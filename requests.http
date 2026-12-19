@@ -1,0 +1,39 @@
+### 1) Cadastrar cliente (o endereco vem da ViaCEP)
+POST http://localhost:8080/clientes
+Content-Type: application/json
+
+{
+  "nome": "Ana Souza",
+  "email": "ana@email.com",
+  "cep": "36570-000"
+}
+
+### 2) Comparar os tipos de frete (Strategy + Factory)
+GET http://localhost:8080/frete/cotacoes?valor=150&uf=SP
+
+### 3) Criar pedido com SEDEX (Facade + Builder + Observer; veja os logs no console)
+POST http://localhost:8080/pedidos
+Content-Type: application/json
+
+{
+  "clienteId": 1,
+  "descricao": "Teclado mecanico",
+  "valorProdutos": 150.00,
+  "tipoFrete": "SEDEX"
+}
+
+### 4) Listar pedidos
+GET http://localhost:8080/pedidos
+
+### 5) Buscar pedido por id
+GET http://localhost:8080/pedidos/1
+
+### 6) Erro de validacao (tipoFrete invalido / valor zerado)
+POST http://localhost:8080/pedidos
+Content-Type: application/json
+
+{
+  "clienteId": 1,
+  "descricao": "",
+  "valorProdutos": 0
+}
